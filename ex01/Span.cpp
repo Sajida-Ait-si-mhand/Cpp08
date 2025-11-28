@@ -22,7 +22,7 @@ unsigned int Span::shortestSpan()
 	if (_data.size() > 2)
 	{
 		std::vector <int> temp = _data;
-		std::sort(tmp.begin(), tmp.end());
+		std::sort(temp.begin(), temp.end());
 		int shortest = INT_MAX;
 		for (std::size_t i = 0; i < temp.size() - 1; i++)
 		{
