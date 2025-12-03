@@ -1,11 +1,28 @@
 
 #include "Span.hpp"
 
+Span::Span() : _max(0) {};
+
 Span::Span(unsigned int n)
 {
 	_max = n;
 }
 
+ Span &Span::operator=(const Span& other)
+{
+	if(this != &other)
+	{
+		_max = other._max;
+		_data = other._data;
+	}
+	return *this;
+}
+
+Span::Span(const Span& other)
+{
+	_max = other._max;
+	_data = other._data;
+}
 void Span::addNumber(int n)
 {
 	if (_data.size() >= _max)
