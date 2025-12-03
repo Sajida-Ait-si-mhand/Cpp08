@@ -14,13 +14,24 @@ class MutantStack : public std::stack<T, Container>
 		//deque<int>::iterator
 		typedef typename container_type::const_iterator const_iterator;
 		
-		MutantStack();
-		MutantStack(const MutantStack &other);
-		MutantStack &operator=(const MutantStack &other);
-		~MutantStack();
-
-		iterator begin();
-		iterator end();
-		const_iterator begin() const;
-		const_iterator end() const;
+		MutantStack() : std::stack<T, Container>() {};
+		MutantStack(const MutantStack &other) : std::stack<T, Container>(other) {};
+		MutantStack &operator=(const MutantStack &other) {
+			if (this != &other)
+				std::stack<T, Container>::operator=(other);
+			return *this;
+		};
+		~MutantStack(){};
+		iterator begin() {
+			return this->c.begin();
+		};
+		iterator end() {
+			return this->c.end();
+		};
+		const_iterator begin() const {
+			return this->c.begin();
+		};
+		const_iterator end() const {
+			return this->c.end();
+		};
 };
